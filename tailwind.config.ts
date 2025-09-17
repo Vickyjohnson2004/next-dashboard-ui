@@ -13,6 +13,14 @@ const config: Config = {
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
+      colors: {
+        lamaSky: "#C3EBFA",
+        lamaSkylight: "#EDF9FD",
+        lamaPurple: "#CFCEFF",
+        lamaPurplelight: "#F1F0FF",
+        lamaYellow: "#FAE27C",
+        lamaYellowlight: "#FEFCEB",
+      },
     },
   },
   plugins: [],
