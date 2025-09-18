@@ -5,6 +5,7 @@ import Pagination from "@/components/Pagination";
 import Table from "@/components/Table";
 import Link from "next/link";
 import { role, subjectsData } from "@/lib/data";
+import FormModal from "@/components/FormModal";
 
 type Subject = {
   id: number;
@@ -37,15 +38,14 @@ const SubjectListPage = () => {
         <td>
           <div className="flex p-2 gap-2 items-center">
             <Link href={`/list/teachers/${item.id}`}>
-              <button className="w-7 h-7 flex items-center justify-center rounded-full bg-lamaSky">
+              {/* <button className="w-7 h-7 flex items-center justify-center rounded-full bg-lamaSky">
                 <Image src="/edit.png" alt="view" width={16} height={16} />
-              </button>
+              </button> */}
+              <FormModal type="create" table="subject" id={item.id} />
             </Link>
             <Link href={`/list/teachers/${item.id}`}>
               {role === "admin" && (
-                <button className="w-7 h-7 flex items-center justify-center rounded-full bg-lamaPurple">
-                  <Image src="/delete.png" alt="view" width={16} height={16} />
-                </button>
+                <FormModal type="delete" table="subject" id={item.id} />
               )}
             </Link>
           </div>
@@ -69,9 +69,10 @@ const SubjectListPage = () => {
               <Image src="/sort.png" alt="sort" width={14} height={14} />
             </button>
             {role === "admin" && (
-              <button className="h-8 w-8 flex items-center justify-center rounded-full bg-lamaYellow">
-                <Image src="/plus.png" alt="filter" width={14} height={14} />
-              </button>
+              // <button className="h-8 w-8 flex items-center justify-center rounded-full bg-lamaYellow">
+              //   <Image src="/plus.png" alt="filter" width={14} height={14} />
+              // </button>
+              <FormModal type="create" table="subject" />
             )}
           </div>
         </div>

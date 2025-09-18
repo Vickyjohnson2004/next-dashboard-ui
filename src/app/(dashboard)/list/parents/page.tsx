@@ -5,6 +5,7 @@ import Pagination from "@/components/Pagination";
 import Table from "@/components/Table";
 import Link from "next/link";
 import { parentsData, role } from "@/lib/data";
+import FormModal from "@/components/FormModal";
 
 type Parent = {
   id: number;
@@ -22,11 +23,7 @@ const columns = [
     accessor: "students",
     className: "hidden md:table-cell ",
   },
-  {
-    header: "Subject",
-    accessor: "subject",
-    className: "hidden md:table-cell ",
-  },
+
   {
     header: "Phone",
     accessor: "phone",
@@ -62,18 +59,12 @@ const ParentListPage = () => {
         <td className="hidden md:table-cell">{item.address}</td>
         <td>
           <div className="flex p-2 gap-2 items-center">
-            <Link href={`/list/teachers/${item.id}`}>
-              <button className="w-7 h-7 flex items-center justify-center rounded-full bg-lamaSky">
-                <Image src="/edit.png" alt="view" width={16} height={16} />
-              </button>
-            </Link>
-            <Link href={`/list/teachers/${item.id}`}>
-              {role === "admin" && (
-                <button className="w-7 h-7 flex items-center justify-center rounded-full bg-lamaPurple">
-                  <Image src="/delete.png" alt="view" width={16} height={16} />
-                </button>
-              )}
-            </Link>
+            {role === "admin" && (
+              <>
+                <FormModal type="update" table="parent" data={item.id} />
+                <FormModal type="delete" table="parent" id={item.id} />
+              </>
+            )}
           </div>
         </td>
       </tr>
@@ -94,11 +85,7 @@ const ParentListPage = () => {
             <button className="h-8 w-8 flex items-center justify-center rounded-full bg-lamaYellow">
               <Image src="/sort.png" alt="sort" width={14} height={14} />
             </button>
-            {role === "admin" && (
-              <button className="h-8 w-8 flex items-center justify-center rounded-full bg-lamaYellow">
-                <Image src="/plus.png" alt="filter" width={14} height={14} />
-              </button>
-            )}
+            {role === "admin" && <FormModal type="create" table="parent" />}
           </div>
         </div>
       </div>

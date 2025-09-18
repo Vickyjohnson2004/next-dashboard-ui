@@ -5,6 +5,7 @@ import Pagination from "@/components/Pagination";
 import Table from "@/components/Table";
 import Link from "next/link";
 import { role, studentsData } from "@/lib/data";
+import FormModal from "@/components/FormModal";
 
 type Student = {
   id: number;
@@ -26,8 +27,8 @@ const columns = [
     className: "hidden md:table-cell ",
   },
   {
-    header: "Subject",
-    accessor: "subject",
+    header: "Email",
+    accessor: "email",
     className: "hidden md:table-cell ",
   },
   {
@@ -72,6 +73,7 @@ const StudentListPage = () => {
           </div>
         </td>
         <td className="hidden md:table-cell">{item.studentId}</td>
+        <td className="hidden md:table-cell">{item.email}</td>
         <td className="hidden md:table-cell">{item.grade}</td>
         <td className="hidden md:table-cell">{item.phone}</td>
         <td className="hidden md:table-cell">{item.address}</td>
@@ -84,9 +86,10 @@ const StudentListPage = () => {
             </Link>
             <Link href={`/list/teachers/${item.id}`}>
               {role === "admin" && (
-                <button className="w-7 h-7 flex items-center justify-center rounded-full bg-lamaPurple">
-                  <Image src="/delete.png" alt="view" width={16} height={16} />
-                </button>
+                // <button className="w-7 h-7 flex items-center justify-center rounded-full bg-lamaPurple">
+                //   <Image src="/delete.png" alt="view" width={16} height={16} />
+                // </button>
+                <FormModal type="delete" table="student" id={item.id} />
               )}
             </Link>
           </div>
@@ -110,9 +113,10 @@ const StudentListPage = () => {
               <Image src="/sort.png" alt="sort" width={14} height={14} />
             </button>
             {role === "admin" && (
-              <button className="h-8 w-8 flex items-center justify-center rounded-full bg-lamaYellow">
-                <Image src="/plus.png" alt="filter" width={14} height={14} />
-              </button>
+              // <button className="h-8 w-8 flex items-center justify-center rounded-full bg-lamaYellow">
+              //   <Image src="/plus.png" alt="filter" width={14} height={14} />
+              // </button>
+              <FormModal type="create" table="student" />
             )}
           </div>
         </div>

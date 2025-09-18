@@ -37,7 +37,7 @@ const FormModal = ({
       <button
         className={`${size} flex items-center justify-center rounded-full ${bgColor}`}
       >
-        <Image />
+        <Image src={`/${type}.png`} alt={`${type}`} width={16} height={16} />
       </button>
     </>
   );
