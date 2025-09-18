@@ -4,31 +4,24 @@ import Image from "next/image";
 import Pagination from "@/components/Pagination";
 import Table from "@/components/Table";
 import Link from "next/link";
-import { classesData, role } from "@/lib/data";
+import { lessonsData, role } from "@/lib/data";
 
-type Class = {
+type Lesson = {
   id: number;
-  name: string;
-  capacity: number;
-  grade: number;
-  supervisor: string;
+  subject: string;
+  class: number;
+  teacher: number;
 };
 
 const columns = [
-  { header: "Class Name", accessor: "name" },
+  { header: "Subject Name", accessor: "name" },
   {
-    header: "Capacity",
-    accessor: "capacity",
-    className: "hidden md:table-cell ",
+    header: "Class",
+    accessor: "class",
   },
   {
-    header: "Grade",
-    accessor: "grade",
-    className: "hidden md:table-cell ",
-  },
-  {
-    header: "Supervisor",
-    accessor: "supervisor",
+    header: "Teacher",
+    accessor: "teacher",
     className: "hidden md:table-cell ",
   },
   {
@@ -38,21 +31,20 @@ const columns = [
 ];
 
 const LessonListPage = () => {
-  const renderRow = (item: Class) => {
+  const renderRow = (item: Lesson) => {
     return (
       <tr
         key={item.id}
         className="border-b border-gray-200 even:bg-slate-50 text-sm hover:bg-lamaPurplelight"
       >
-        <td className="flex items-center gap-4 p-4 ">{item.name}</td>
-        <td className="hidden md:table-cell">{item.capacity}</td>
-        <td className="hidden md:table-cell">{item.grade}</td>
-        <td className="hidden md:table-cell">{item.supervisor}</td>
+        <td className="flex items-center gap-4 p-4 ">{item.subject}</td>
+        <td>{item.class}</td>
+        <td className="hidden md:table-cell">{item.teacher}</td>
         <td>
           <div className="flex p-2 gap-2 items-center">
             <Link href={`/list/teachers/${item.id}`}>
               <button className="w-7 h-7 flex items-center justify-center rounded-full bg-lamaSky">
-                <Image src="/view.png" alt="view" width={16} height={16} />
+                <Image src="/edit.png" alt="view" width={16} height={16} />
               </button>
             </Link>
             <Link href={`/list/teachers/${item.id}`}>
@@ -91,7 +83,7 @@ const LessonListPage = () => {
         </div>
       </div>
       {/* LIST */}
-      <Table columns={columns} renderRow={renderRow} data={classesData} />
+      <Table columns={columns} renderRow={renderRow} data={lessonsData} />
       {/* PAGINATION */}
 
       <Pagination />
